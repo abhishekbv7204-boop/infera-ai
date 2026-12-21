@@ -1,0 +1,7 @@
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/ba63c20e-b28c-40b6-8732-328be8320dda/scene_1.png'
+duration 15.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/ba63c20e-b28c-40b6-8732-328be8320dda/scene_2.png'
+duration 20.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/ba63c20e-b28c-40b6-8732-328be8320dda/scene_3.png'
+duration 15.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/ba63c20e-b28c-40b6-8732-328be8320dda/scene_3.png'

@@ -1,0 +1,40 @@
+# Environment files & secrets
+.env
+.env.*
+*.env
+*.env.local
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+frontend/.env.local
+*.env.example
+.env.example
+backend/.env.example
+
+# Python virtual environment & packages
+.venv/
+backend/.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Node.js dependencies & build outputs
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# SQLite databases & temp uploads
+*.db
+infera.db
+backend/infera.db
+uploads/
+backend/uploads/
+.pytest_cache/

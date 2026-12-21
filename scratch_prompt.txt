@@ -1,0 +1,791 @@
+<USER_REQUEST>
+INFERA VIDEO STUDIO — FIX TOPIC EXTRACTION AND BUILD TOPIC-BY-TOPIC EDUCATIONAL VIDEO SYSTEM
+
+IMPORTANT:
+
+This is an EXISTING Infera application.
+
+Do NOT rebuild the application.
+
+Do NOT remove or break:
+- OCR
+- PDF extraction
+- document processing
+- multi-file upload
+- authentication
+- document ownership
+- chunking
+- BM25
+- semantic retrieval
+- RRF
+- citations
+- SSE
+- existing working features
+
+First inspect the current Video Studio implementation and existing document-processing pipeline.
+
+CURRENT PROBLEM:
+
+The Video Studio is incorrectly treating the PDF filename/title as the main topic.
+
+Example:
+
+PDF filename:
+"CN-notes_Modules 1 and 2.pdf"
+
+Current behavior:
+The system creates a generic lesson around the PDF title and generates only a few broad scenes.
+
+THIS IS NOT ACCEPTABLE.
+
+The filename is NOT the lesson topic.
+
+The system must inspect the actual CONTENT and STRUCTURE of the PDF and identify the individual topics contained inside it.
+
+==================================================
+1. CORE REQUIREMENT
+==================================================
+
+Implement:
+
+PDF
+↓
+DOCUMENT STRUCTURE ANALYSIS
+↓
+EXACT TOPIC EXTRACTION
+↓
+TOPIC HIERARCHY
+↓
+LEARNING PATH
+↓
+TOPIC-BY-TOPIC TEACHING CONTENT
+↓
+TOPIC-BY-TOPIC VIDEO
+↓
+TOPIC-BY-TOPIC YOUTUBE RECOMMENDATIONS
+
+The PDF filename should only be treated as document metadata.
+
+Never use the filename as the actual lesson topic unless the PDF content confirms that it is a real topic.
+
+==================================================
+2. EXTRACT THE ACTUAL TOPICS FROM THE PDF
+==================================================
+
+Use the existing extracted PDF text, chunks, page numbers, section metadata, headings, table of contents, and retrieval system.
+
+Detect:
+
+- module
+- unit
+- chapter
+- section
+- subsection
+- topic
+- subtopic
+- important concept
+- definition
+- formula
+- process
+- algorithm
+- example
+- comparison
+- diagram
+
+Use multiple signals to identify topics:
+
+1. Table of contents when available.
+2. PDF headings.
+3. Section headings.
+4. Repeated heading patterns.
+5. Numbered sections.
+6. Large/uppercase headings.
+7. Semantic topic boundaries.
+8. Existing chunk section metadata.
+9. Content transitions.
+
+Do NOT rely only on the filename.
+
+==================================================
+3. CREATE A STRUCTURED TOPIC MAP
+==================================================
+
+Create a normalized structure like:
+
+COURSE:
+Computer Networks
+
+SOURCE:
+CN-notes_Modules 1 and 2.pdf
+
+MODULE 1:
+  1. Introduction to Computer Networks
+  2. Network Topologies
+  3. OSI Reference Model
+  4. TCP/IP Model
+  5. Physical Layer
+  6. Data Link Layer
+
+MODULE 2:
+  7. Ethernet
+  8. MAC Addressing
+  9. Switching
+  10. ARP
+  11. IP Addressing
+  12. IPv4
+  13. IPv6
+
+The exact topics must come from the actual PDF.
+
+Do NOT invent topics.
+
+Do NOT assume the example topics above exist in the PDF.
+
+==================================================
+4. TOPIC SOURCE RANGE
+==================================================
+
+Every detected topic must store:
+
+- topic_id
+- title
+- module
+- parent_topic
+- order
+- start_page
+- end_page
+- source_chunk_ids
+- summary
+- prerequisites
+- related_topics
+- difficulty
+- estimated_learning_time
+
+Example:
+
+{
+  "topic_id": "topic_003",
+  "title": "OSI Reference Model",
+  "module": "Module 1",
+  "order": 3,
+  "start_page": 24,
+  "end_page": 31,
+  "source_chunk_ids": ["..."],
+  "prerequisites": ["Network Fundamentals"],
+  "related_topics": ["TCP/IP Model"]
+}
+
+Do not invent page numbers.
+
+==================================================
+5. TOPIC VALIDATION
+==================================================
+
+Before showing the topic list, validate every detected topic against the PDF.
+
+Each topic must have actual source evidence.
+
+If a topic cannot be supported by the PDF:
+
+Do not display it as a confirmed topic.
+
+Mark it for review or remove it.
+
+Show:
+
+SOURCE GROUNDED ✓
+
+for validated topics.
+
+==================================================
+6. UI — SHOW THE REAL TOPICS
+==================================================
+
+After PDF upload, do NOT immediately show only:
+
+"CN-notes Modules 1 and 2"
+
+Instead show:
+
+-----------------------------------------
+COURSE DETECTED
+
+Computer Networks
+
+Source:
+CN-notes_Modules 1 and 2.pdf
+
+135 pages
+
+24 topics detected
+-----------------------------------------
+
+MODULE 1
+
+01 Introduction to Computer Networks
+02 Network Topologies
+03 OSI Reference Model
+04 TCP/IP Model
+05 Physical Layer
+06 Data Link Layer
+
+MODULE 2
+
+07 Ethernet
+08 MAC Addressing
+09 Switching
+10 ARP
+11 IP Addressing
+12 IPv4
+13 IPv6
+
+...
+
+Each topic should have:
+
+[Source Pages]
+[Preview]
+[YouTube]
+[Generate Video]
+
+Provide:
+
+[Generate Complete Course]
+
+and:
+
+[Generate Selected Topics]
+
+==================================================
+7. DO NOT LIMIT THE COURSE TO 3 SCENES
+==================================================
+
+The current implementation creates only a few generic scenes.
+
+Replace this behavior.
+
+The number of teaching scenes must depend on the actual number and complexity of detected topics.
+
+Example:
+
+24 topics
+↓
+24 topic sections
+↓
+Each topic gets multiple teaching scenes when necessary
+
+A topic may contain:
+
+1. Introduction
+2. Explanation
+3. Visual representation
+4. Example
+5. Summary
+6. Knowledge check
+
+Do NOT create exactly 3 scenes for every PDF.
+
+==================================================
+8. TOPIC-BY-TOPIC VIDEO GENERATION
+==================================================
+
+Create a video structure:
+
+COURSE
+  ↓
+MODULE
+  ↓
+TOPIC
+  ↓
+SCENES
+
+Example:
+
+Computer Networks
+│
+├── Module 1
+│   ├── Topic 1
+│   │   ├── Scene 1
+│   │   ├── Scene 2
+│   │   └── Scene 3
+│   │
+│   ├── Topic 2
+│   │   ├── Scene 1
+│   │   └── Scene 2
+│   │
+│   └── Topic 3
+│
+└── Module 2
+    ├── Topic 4
+    └── Topic 5
+
+Allow the user to generate:
+
+- individual topic video
+- complete module video
+- complete course video
+
+==================================================
+9. TEACHING STYLE
+==================================================
+
+The generated video must teach the topic in simple language.
+
+Do not simply read the PDF.
+
+For every topic:
+
+1. Explain what it is.
+2. Explain why it matters.
+3. Explain how it works.
+4. Show a visual representation.
+5. Give an example when the PDF contains one.
+6. Summarize the concept.
+7. Ask one short knowledge-check question when appropriate.
+
+The content must remain grounded in the PDF.
+
+==================================================
+10. VISUAL REPRESENTATION
+==================================================
+
+Choose the visual type based on the actual topic.
+
+Definition:
+Concept card.
+
+Process:
+Step-by-step animation.
+
+Architecture:
+Accurate technical diagram.
+
+Formula:
+Equation + variable explanation + worked example.
+
+Algorithm:
+Flowchart.
+
+Comparison:
+Side-by-side comparison.
+
+Network:
+Nodes + connections + animated packets.
+
+Timeline:
+Timeline visualization.
+
+Code:
+Syntax-highlighted code + line-by-line explanation.
+
+Table:
+Structured table animation.
+
+IMPORTANT:
+
+Do NOT ask an image/video generation model to draw exact technical diagrams if deterministic rendering can produce them accurately.
+
+Use SVG/HTML/Canvas/MathJax or the existing rendering system for:
+- formulas
+- tables
+- code
+- diagrams
+- labels
+- flowcharts
+- network architectures
+
+==================================================
+11. TOPIC-BY-TOPIC YOUTUBE RECOMMENDATIONS
+==================================================
+
+This is a CORE feature.
+
+Do NOT search YouTube using only the PDF filename.
+
+Do NOT search:
+
+"CN-notes Modules 1 and 2"
+
+Instead search YouTube using each extracted topic.
+
+Example:
+
+Topic:
+OSI Reference Model
+
+Generate search queries such as:
+
+"OSI model explained for beginners"
+"OSI 7 layers computer networks"
+"OSI reference model tutorial"
+
+Topic:
+TCP/IP Model
+
+Search:
+
+"TCP IP model explained"
+"TCP IP 4 layers tutorial"
+"TCP IP vs OSI model"
+
+The search queries must be generated from the actual detected topic.
+
+==================================================
+12. YOUTUBE API
+==================================================
+
+Use the official YouTube Data API on the backend.
+
+Keep the API key server-side.
+
+Use:
+- type=video
+- order=relevance
+- relevanceLanguage=en
+- regionCode=IN
+- safeSearch=strict
+
+When useful, prefer:
+- videos with captions
+- educationally relevant duration
+- embeddable videos
+
+Do not expose the YouTube API key in frontend code.
+
+Do not scrape YouTube.
+
+Do not download third-party videos.
+
+Only display legitimate YouTube links/embeds.
+
+==================================================
+13. YOUTUBE RECOMMENDATION RANKING
+==================================================
+
+For each topic, retrieve candidate videos.
+
+Then rank them using:
+
+- topic relevance
+- title relevance
+- description relevance
+- concept coverage
+- language
+- captions availability
+- duration suitability
+- embeddability where applicable
+
+Do NOT claim that a video is "the best" unless there is objective evidence.
+
+Instead show:
+
+"Recommended because it matches this topic."
+
+==================================================
+14. SHOW WHY A VIDEO WAS RECOMMENDED
+==================================================
+
+Example:
+
+TOPIC:
+OSI Reference Model
+
+RECOMMENDED VIDEO:
+
+"OSI Model Explained"
+
+Why recommended:
+
+✓ Covers OSI layers
+✓ Explains layer responsibilities
+✓ Matches the selected PDF topic
+
+Source topic:
+OSI Reference Model
+
+PDF pages:
+24–31
+
+[Watch on YouTube]
+
+==================================================
+15. LEARNING PATH
+==================================================
+
+Use the detected topic order to create a learning path.
+
+Example:
+
+01 Network Fundamentals
+      ↓
+02 Network Topologies
+      ↓
+03 OSI Model
+      ↓
+04 TCP/IP Model
+      ↓
+05 Data Link Layer
+      ↓
+06 Ethernet
+
+For each topic, identify prerequisites only when supported by the PDF structure/content.
+
+Do not invent prerequisite relationships.
+
+==================================================
+16. YOUTUBE RECOMMENDATION CATEGORIES
+==================================================
+
+For each topic, provide:
+
+LEARN THIS
+
+Videos explaining the exact topic.
+
+BEFORE THIS
+
+Optional prerequisite videos if the topic requires prerequisite knowledge.
+
+GO DEEPER
+
+More detailed videos related to the same topic.
+
+NEXT TOPIC
+
+Videos that help prepare for the next detected topic.
+
+Only show categories when relevant.
+
+==================================================
+17. CACHE YOUTUBE RESULTS
+==================================================
+
+Do not call the YouTube API every time the user opens the page.
+
+Cache recommendations based on:
+
+document_id
+topic_id
+normalized_search_query
+
+Refresh only when necessary.
+
+Handle:
+
+- missing API key
+- quota exceeded
+- no results
+- network error
+
+gracefully.
+
+==================================================
+18. IMPORTANT — PDF GROUNDING
+==================================================
+
+Every generated teaching video must contain source provenance.
+
+Example:
+
+TOPIC:
+OSI Reference Model
+
+SOURCE:
+CN-notes_Modules 1 and 2.pdf
+
+PAGES:
+24–31
+
+EVIDENCE:
+chunk IDs...
+
+The narration, visual explanation, examples, and quiz must be grounded in those source chunks.
+
+If evidence is insufficient:
+
+INSUFFICIENT SOURCE EVIDENCE
+
+Do not hallucinate.
+
+==================================================
+19. COURSE DASHBOARD
+==================================================
+
+Create a clean course dashboard:
+
+-----------------------------------------------
+INFERA LEARNING COURSE
+
+Computer Networks
+
+Source:
+CN-notes_Modules 1 and 2.pdf
+
+135 pages
+24 topics
+2 modules
+
+Progress:
+0 / 24 topics completed
+
+-----------------------------------------------
+
+MODULE 1
+[1] Introduction
+[2] Network Topologies
+[3] OSI Model
+[4] TCP/IP Model
+...
+
+MODULE 2
+[...]
+-----------------------------------------------
+
+[Generate Complete Course]
+[Generate Selected Topics]
+-----------------------------------------------
+
+RELATED YOUTUBE LEARNING
+-----------------------------------------------
+
+Recommendations should be grouped under each topic.
+
+==================================================
+20. DO NOT USE THE FILE NAME AS THE TOPIC
+===============================================================
+
+This rule is CRITICAL.
+
+The following:
+
+"CN-notes_Modules 1 and 2.pdf"
+
+is a DOCUMENT NAME.
+
+It is NOT automatically a topic.
+
+The system must derive:
+
+COURSE
+MODULES
+TOPICS
+SUBTOPICS
+
+from the actual document content.
+
+==================================================
+21. TESTING
+===============================================================
+
+Create tests for:
+
+- PDF with table of contents
+- PDF without table of contents
+- numbered headings
+- unnumbered headings
+- multiple modules
+- multiple chapters
+- nested subsections
+- duplicate-looking headings
+- topic source-page tracking
+- topic ordering
+- topic grounding
+- YouTube query generation
+- YouTube result filtering
+- recommendation ranking
+- recommendation caching
+- missing YouTube API key
+- YouTube quota error
+
+Run:
+
+uv run pytest
+
+All existing 69 tests must continue passing.
+
+==================================================
+22. FINAL ACCEPTANCE TEST
+===============================================================
+
+Use the actual PDF:
+
+CN-notes_Modules 1 and 2.pdf
+
+Do NOT hard-code its topics.
+
+The system must:
+
+1. Read the PDF.
+2. Detect its actual modules.
+3. Detect its actual topics.
+4. Display the complete topic list.
+5. Show source page ranges.
+6. Allow selecting individual topics.
+7. Generate teaching content for the selected topic.
+8. Generate visual explanations.
+9. Generate teacher-style narration.
+10. Generate subtitles.
+11. Generate a topic video.
+12. Search YouTube for that exact topic.
+13. Display relevant recommendations.
+14. Explain why each recommendation matches.
+15. Allow generating the complete course.
+16. Preserve all existing Infera functionality.
+
+SUCCESS CRITERIA:
+
+The user should be able to upload ANY educational PDF.
+
+For example:
+
+Operating Systems.pdf
+Computer Networks.pdf
+Data Structures.pdf
+Machine Learning.pdf
+Java.pdf
+
+Infera must NOT depend on the filename.
+
+It must understand the actual PDF structure and create:
+
+PDF
+↓
+Course
+↓
+Modules
+↓
+Topics
+↓
+Subtopics
+↓
+Teaching videos
+↓
+Topic-specific YouTube recommendations
+
+At the end report:
+
+- files changed
+- topic extraction implementation
+- topic hierarchy implementation
+- video generation changes
+- YouTube integration
+- recommendation ranking
+- caching
+- tests added
+- full test result
+- actual number of topics detected from the test PDF
+- any remaining limitations
+
+Do not implement unrelated features.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-22T21:50:01+05:30.
+
+The user's current state is as follows:
+Other open documents:
+- c:\Users\user\cognivueAI\backend\app\core\security.py (LANGUAGE_PYTHON)
+- c:\Users\user\cognivueAI\PRD.md (LANGUAGE_MARKDOWN)
+- c:\Users\user\cognivueAI\backend\setup_demo_simple.py (LANGUAGE_PYTHON)
+- c:\Users\user\cognivueAI\backend\app\api\v1\endpoints\extract.py (LANGUAGE_PYTHON)
+- c:\Users\user\cognivueAI\frontend\src\app\(dashboard)\settings\page.tsx (LANGUAGE_TSX)
+</ADDITIONAL_METADATA>

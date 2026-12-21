@@ -1,0 +1,13 @@
+{
+  "name": "cognivueai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "backend": "powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Set-Location backend; & '.\\.venv\\Scripts\\python.exe' -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload\"",
+    "frontend": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Path 'D:\\infera_model_cache\\frontend_next' -Force | Out-Null; Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Set-Location frontend; $env:NODE_OPTIONS='--max-old-space-size=4096'; npm run dev\"",
+    "dev": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Path 'D:\\infera_model_cache\\frontend_next' -Force | Out-Null; Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Set-Location frontend; $env:NODE_OPTIONS='--max-old-space-size=4096'; npm run dev\"",
+    "ollama": "powershell -NoProfile -Command \"Get-Process -Name '*ollama*' -ErrorAction SilentlyContinue | Stop-Process -Force; $env:OLLAMA_MODELS='D:\\ollama\\models'; ollama serve\"",
+    "ollama:list": "cmd /c \"set OLLAMA_MODELS=D:\\ollama\\models&& ollama list\"",
+    "test": "powershell -NoProfile -Command \"Set-Location backend; & '.\\.venv\\Scripts\\python.exe' -m pytest tests/test_universal_uploads.py tests/test_production_release_gate.py -v\""
+  }
+}

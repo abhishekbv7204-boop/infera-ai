@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment variables & secrets
+.env
+.env.*
+.env*.local
+.env.example
+*.env.example
+
+# Local SQLite databases
+*.db
+infera.db
+
+# Uploaded documents
+uploads/

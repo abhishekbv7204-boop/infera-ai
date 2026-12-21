@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ai-bg: #050A10;
+  --color-ai-surface-1: #0B151F;
+  --color-ai-surface-2: #0D1924;
+  --color-ai-surface-3: #101D29;
+
+  --color-ai-primary: #00E5FF;
+  --color-ai-secondary: #3B82F6;
+  --color-ai-success: #10B981;
+  --color-ai-warning: #F59E0B;
+  --color-ai-danger: #EF4444;
+
+  --color-ai-border: rgba(59, 130, 246, 0.15);
+  --color-ai-border-hover: rgba(59, 130, 246, 0.3);
+
+  --color-ai-text: #F8FAFC;
+  --color-ai-muted: #94A3B8;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --background: #050A10;
+  --foreground: #F8FAFC;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Premium Dark Space Background with subtle radial glow */
+  background: radial-gradient(circle at top center, #0B151F 0%, #050A10 100%);
+  background-attachment: fixed;
+}
+
+/* Base Panel / Glass effect */
+.ai-panel {
+  background: rgba(11, 21, 31, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 229, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: borderSheen 8s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes borderSheen {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+.ai-panel-hover:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle AI glow */
+.ai-glow {
+  box-shadow: 0 0 15px 0 rgba(0, 229, 255, 0.2);
+}
+
+.ai-glow-strong {
+  box-shadow: 0 0 30px 5px rgba(0, 229, 255, 0.4);
+}
+
+/* Text Gradients */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00E5FF, #3B82F6, #A855F7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Heartbeat pulse for UI alerts & status */
+@keyframes heartbeatFade {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.8);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeatFade 3s ease-in-out infinite;
+}
+
+/* Rich Indigo to Cyan Hover Glow for search & menu items */
+.glow-indigo-cyan {
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(13, 25, 36, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glow-indigo-cyan:hover, .glow-indigo-cyan:focus-within {
+  border-color: rgba(0, 229, 255, 0.8);
+  background: rgba(15, 28, 44, 0.85);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.35), inset 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+/* Scrollbar customization for dense enterprise UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050A10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Utilities */
+.text-micro {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Antigravity Effects */
+@keyframes levitate {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.ai-levitate {
+  animation: levitate 5s ease-in-out infinite;
+}
+
+.ai-antigrav-glow {
+  box-shadow: 0 20px 40px -10px rgba(0, 229, 255, 0.4), inset 0 -2px 20px rgba(0, 229, 255, 0.1);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.5);
+}
+
+.ai-warp-core {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(0, 229, 255, 0.2) 40%, transparent 70%);
+  animation: pulse-core 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-core {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}

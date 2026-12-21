@@ -1,0 +1,11 @@
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_1.png'
+duration 12.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_2.png'
+duration 15.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_3.png'
+duration 15.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_4.png'
+duration 15.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_5.png'
+duration 12.0
+file 'C:/Users/user/cognivueAI/backend/uploads/videos/1a58707a-f5d8-4c3a-a32f-095f32c6fb3a/scene_5.png'

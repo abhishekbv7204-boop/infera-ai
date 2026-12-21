@@ -1,0 +1,3 @@
+Service Agreement
+
+Provider agrees to deliver 10 software modules for $50,000 within 6 months. Late penalty is 5%. Termination notice is 30 days.
