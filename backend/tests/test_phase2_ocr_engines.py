@@ -110,9 +110,7 @@ async def test_gemini_vision_service_offline_or_online(synthetic_printed_image):
         assert len(response.extracted_text) > 0
 
 
-# ==============================================================================
-# TEST 2: MICROSOFT TrOCR SERVICE INDEPENDENT TEST
-# ==============================================================================
+
 @pytest.mark.asyncio
 async def test_trocr_service_handwriting_recognition(synthetic_handwritten_image):
     service = TrOCRService()
